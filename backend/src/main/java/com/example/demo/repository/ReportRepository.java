@@ -21,14 +21,12 @@ public class ReportRepository {
     }
 
     @Transactional(readOnly = true)
-    public ReportResponse run(LocalDate from, LocalDate to, Integer serviceId, Integer severityId) {
-
-        // 1. Build the WHERE clause. Only fixed text goes in the SQL; user values go in
-        // params.
+    public ReportResponse run(LocalDate from, LocalDate to, Integer serviceId, Integer severityId, Integer assigneeId) {
+        // build where clause; user values come later in params
         String where = " WHERE i.opened_at >= :from AND i.opened_at < :toExclusive";
         MapSqlParameterSource params = new MapSqlParameterSource()
                 .addValue("from", from.atStartOfDay())
-                .addValue("toExclusive", to.plusDays(1).atStartOfDay()); // makes "to" inclusive
+                .addValue("toExclusive", to.plusDays(1).atStartOfDay()); // makes the "to" inclusive
 
         if (serviceId != null) {
             where += " AND i.service_id = :serviceId";
@@ -38,8 +36,12 @@ public class ReportRepository {
             where += " AND i.severity_id = :severityId";
             params.addValue("severityId", severityId);
         }
+        if (assigneeId != null) {
+            where += " AND i.assignee_id = :assigneeId";
+            params.addValue("assigneeId", assigneeId);
+        }
 
-        // 2. Statistics
+        // statistics here
         String statsSql = """
                 SELECT COUNT(*) AS total,
                        COUNT(*) FILTER (WHERE i.status <> 'resolved') AS unresolved,
@@ -52,7 +54,7 @@ public class ReportRepository {
                 rs.getInt("unresolved"),
                 rs.getObject("avg_resolve_minutes", Integer.class)));
 
-        // 3. Rows, with names joined in from the lookup tables
+        // create our row table from the sql
         String rowsSql = """
                 SELECT i.id, i.title, s.name AS service, sl.name AS severity, e.name AS assignee,
                        i.status, i.opened_at, i.resolved_at

@@ -26,7 +26,8 @@ public class ReportController {
             @RequestParam("from") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
             @RequestParam("to") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
             @RequestParam(value = "serviceId", required = false) Integer serviceId,
-            @RequestParam(value = "severityId", required = false) Integer severityId) {
-        return reports.run(from, to, serviceId, severityId);
+            @RequestParam(value = "severityId", required = false) Integer severityId,
+            @RequestParam(value = "assigneeId", required = false) Integer assigneeId) {
+        return reports.run(from, to, serviceId, severityId, assigneeId);
     }
 }
