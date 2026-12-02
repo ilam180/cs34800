@@ -1,12 +1,11 @@
--- CS348 Incident Tracker -- indexes (PostgreSQL)
--- Kept separate so you can run EXPLAIN ANALYZE before/after for the Stage 3 demo.
--- Note: Postgres does NOT automatically index foreign key columns.
-
--- Report (Req 2): WHERE opened_at BETWEEN ? AND ?   (every report run filters by date)
+-- postgres unclustered b+, date ranges
 CREATE INDEX idx_incidents_opened ON incidents (opened_at);
 
--- Report filtered to one service: WHERE service_id = ? AND opened_at BETWEEN ? AND ?
+-- postgres unclustered b+, a service's incidents w/ date ranges
 CREATE INDEX idx_incidents_service_opened ON incidents (service_id, opened_at);
+
+-- postgres hash, an engineer's incident history
+CREATE INDEX idx_incidents_assignee_hash ON incidents USING hash (assignee_id);
 
 -- Already indexed by constraints in 01_schema.sql:
 --   PRIMARY KEY on every table        -> load / edit / delete one incident by id
