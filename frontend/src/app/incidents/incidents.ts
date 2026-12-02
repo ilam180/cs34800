@@ -12,13 +12,11 @@ import { Engineer, Incident, IncidentRequest, Service, Severity } from '../model
 export class Incidents implements OnInit {
   private api = inject(Api);
 
-  // Data from the backend (signals so the page redraws when it arrives)
   incidents  = signal<Incident[]>([]);
   services   = signal<Service[]>([]);
   severities = signal<Severity[]>([]);
   engineers  = signal<Engineer[]>([]);
 
-  // Form state
   form: IncidentRequest = this.emptyForm();
   editingId: number | null = null;   // null = creating, a number = editing that incident
 
@@ -33,8 +31,7 @@ export class Incidents implements OnInit {
     this.api.getIncidents().subscribe(data => this.incidents.set(data));
   }
 
-  // ---------- Create / Update ----------
-
+  //create/update
   save() {
     const request = this.editingId === null
       ? this.api.createIncident(this.form)
@@ -46,7 +43,7 @@ export class Incidents implements OnInit {
     });
   }
 
-  // Copy a row's values into the form and switch to edit mode
+  //copy a row's values into the form and switch to edit mode
   edit(inc: Incident) {
     this.form = {
       title: inc.title,
@@ -56,15 +53,13 @@ export class Incidents implements OnInit {
       status: inc.status,
     };
     this.editingId = inc.id;
-    window.scrollTo(0, 0);   // the form is at the top; the table is long
+    window.scrollTo(0, 0);   //the form is at the top; the table is long
   }
 
   resetForm() {
     this.form = this.emptyForm();
     this.editingId = null;
   }
-
-  // ---------- Delete ----------
 
   remove(inc: Incident) {
     if (!confirm(`Delete incident #${inc.id}?`)) {
@@ -78,13 +73,12 @@ export class Incidents implements OnInit {
     });
   }
 
-  // ---------- Helpers ----------
-
+  //helpers
   private emptyForm(): IncidentRequest {
     return { title: '', serviceId: null, severityId: null, assigneeId: null, status: 'open' };
   }
 
-  // The table has ids; look up names from the dropdown data already loaded
+  //the table has ids; look up names from the dropdown data already loaded
   serviceName(id: number) {
     return this.services().find(s => s.id === id)?.name ?? '';
   }

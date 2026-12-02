@@ -18,6 +18,12 @@
     }
   </select>
 
+  <select [(ngModel)]="filter.assigneeId" name="assigneeId">
+    <option [ngValue]="null">All engineers</option>
+    @for (e of engineers(); track e.id) {
+      <option [ngValue]="e.id">{{ e.name }}</option>
+    }
+  </select>
   <button type="submit">Run report</button>
 </form>
 

@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-@Service // Spring creates one of these and injects it where needed
+@Service
 public class IncidentService {
 
     private static final Set<String> STATUSES = Set.of("open", "in_progress", "resolved");
@@ -45,7 +45,7 @@ public class IncidentService {
             incident.setStatus(req.status());
         }
 
-        // Keep resolved_at consistent with status
+        // keep resolved_at consistent with status
         if (incident.getStatus().equals("resolved")) {
             if (incident.getResolvedAt() == null) {
                 incident.setResolvedAt(LocalDateTime.now());
@@ -54,7 +54,7 @@ public class IncidentService {
             incident.setResolvedAt(null);
         }
 
-        return repo.save(incident); // UPDATE
+        return repo.save(incident); // update
     }
 
     @Transactional
@@ -71,7 +71,7 @@ public class IncidentService {
         }
     }
 
-    // ---------- helpers ----------
+    // helpers
 
     private Incident findOrThrow(Integer id) {
         return repo.findById(id)

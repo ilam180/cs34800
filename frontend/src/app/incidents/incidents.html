@@ -9,7 +9,6 @@
 <form (ngSubmit)="save()">
   <input [(ngModel)]="form.title" name="title" placeholder="Title" required />
 
-  <!-- Dropdowns built from the database: one <option> per row of each lookup table -->
   <select [(ngModel)]="form.serviceId" name="serviceId" required>
     <option [ngValue]="null" disabled>Service</option>
     @for (s of services(); track s.id) {
@@ -31,7 +30,6 @@
     }
   </select>
 
-  <!-- Status only matters when editing; new incidents always start as "open" -->
   @if (editingId !== null) {
     <select [(ngModel)]="form.status" name="status">
       <option value="open">open</option>

@@ -1,6 +1,4 @@
-DROP TABLE IF EXISTS incident_responders, incidents, severity_levels, services, engineers, teams CASCADE;
-
--- ---------- Lookup tables (these fill the dropdowns) ----------
+DROP TABLE IF EXISTS incidents, severity_levels, services, engineers CASCADE;
 
 CREATE TABLE services (
     id   SERIAL PRIMARY KEY,                   -- eg ecs, eks, etc

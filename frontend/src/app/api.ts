@@ -25,13 +25,14 @@ export class Api {
     return this.http.delete(`/api/incidents/${id}`);
   }
 
-  // add HttpParams to the existing @angular/common/http import, and ReportResponse to the models import
+  //add HttpParams to the existing @angular/common/http import, and ReportResponse to the models import
 
-  getReport(from: string, to: string, serviceId: number | null, severityId: number | null) {
-    // Builds ?from=...&to=...&serviceId=... and skips any filter left as "All"
+  getReport(from: string, to: string, serviceId: number | null, severityId: number | null, assigneeId: number | null) {
+    //builds ?from=...&to=...&serviceId=... and skips any filter left as "All"
     let params = new HttpParams().set('from', from).set('to', to);
     if (serviceId !== null) params = params.set('serviceId', serviceId);
     if (severityId !== null) params = params.set('severityId', severityId);
+    if (assigneeId !== null) params = params.set('assigneeId', assigneeId);
     return this.http.get<ReportResponse>('/api/reports/incidents', { params });
   }
 }
