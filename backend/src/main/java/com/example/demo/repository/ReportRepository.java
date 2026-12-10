@@ -10,6 +10,7 @@ import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Isolation;
 
 @Repository
 public class ReportRepository {
@@ -20,7 +21,7 @@ public class ReportRepository {
         this.jdbc = jdbc;
     }
 
-    @Transactional(readOnly = true)
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public ReportResponse run(LocalDate from, LocalDate to, Integer serviceId, Integer severityId, Integer assigneeId) {
         // build where clause; user values come later in params
         String where = " WHERE i.opened_at >= :from AND i.opened_at < :toExclusive";
