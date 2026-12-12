@@ -1,10 +1,13 @@
-Overview:
+#Overview:
 This app is an incident tracker for logging hypothetical service outages for an imaginary corporation. Incidents can include a timestamp, the service affected, a title, and an assignee. Incidents support creation, updates, and deletion. There is also a report screen to see incident summaries. Users can filter incidents by timestamp ranges, services, severities, and assignees.
 
-AI Usage:
+#AI Usage:
+Claude was used.
 Generating seed data, assist with debugging (mostly Angular, but as we build out indexes and concurrency, some SpringBoot debugging as well).
+Generated snippets were verified by hand-testing the UI (Angular), and using logging statements to determine if the snippet breaks any Postgres I've written.
+Also used to explain Postgres documentation (concurrency and how to apply it).
 
-Database Schema:
+#Database Schema:
 --this is the services table. an engineer would need to know which service to work on in their organization; this holds all options
 CREATE TABLE services (
     id   SERIAL PRIMARY KEY,                   -- eg ecs, eks, etc
